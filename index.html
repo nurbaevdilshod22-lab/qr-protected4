@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Parol bilan himoyalangan matn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.5); /* yarim shaffof qoplama */
+      position: fixed;
+      top: 0; 
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 img {
+      width: 32px;
+      height: 32px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      min-width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      display: none;
+      color: #ffeb3b;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    #error {
+      margin-top: 20px;
+      color: #ff4444;
+      display: none;
+      font-size: 18px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .flowers {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      opacity: 0.7;
+    }
+    
+    .flowers img {
+      width: 60px;
+      height: 60px;
+      margin: 5px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .flowers img:nth-child(2) {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Enter tugmasini bosish uchun */
+    input:focus {
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h2>
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/lock.png" alt="lock">
+      Matnni ko'rish uchun parolni yozing
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/password.png" alt="password">
+    </h2>
+
+    <input type="password" id="password" placeholder="Parol" onkeypress="handleEnter(event)">
+    <button onclick="checkPassword()">Kirish</button>
+
+    <div id="result">🌟 Mirzo Ulug'bek 🌟</div>
+    <div id="error">❌ Noto'g'ri parol!</div>
+  </div>
+
+  <div class="flowers">
+    <img src="https://img.icons8.com/color/96/cherry-blossom.png" alt="flower">
+    <img src="https://img.icons8.com/color/96/tulip.png" alt="flower">
+  </div>
+
+  <script>
+    function checkPassword() {
+      const parol = document.getElementById("password").value;
+      if (parol === "salom11") {
+        document.getElementById("result").style.display = "block";
+        document.getElementById("error").style.display = "none";
+      } else {
+        document.getElementById("error").style.display = "block";
+        document.getElementById("result").style.display = "none";
+      }
+    }
+
+    // Enter tugmasini bosish uchun
+    function handleEnter(event) {
+      if (event.key === 'Enter') {
+        checkPassword();
+      }
+    }
+  </script>
+</body>
+</html>
